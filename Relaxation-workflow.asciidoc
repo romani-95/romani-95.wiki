@@ -1,0 +1,75 @@
+Example of .py file to create a relaxation flow with Abipy. 
+
+You will need a primitive cif (e.g. from the https://next-gen.materialsproject.org/[MaterialsProject]) and the corresponding pseudos (e.g. from the http://www.pseudo-dojo.org/[Pseudo-dojo]).
+
+
+
+----
+#!/usr/bin/env python
+r"""
+Flow for the relaxation 
+====================================================
+"""
+import sys
+import os
+import abipy.data as abidata
+import abipy.abilab as abilab
+import abipy.flowtk as flowtk
+import abipy.core.abinit_units as abu
+
+def build_flow(options):
+
+    # Working directory (default is the name of the script with '.py' removed and "run_" replaced by "flow_")
+    if not options.workdir:
+        options.workdir = os.path.basename(sys.argv[0]).replace(".py", "").replace("run_", "flow_")
+
+    # Initialize the flow
+    flow = flowtk.Flow(workdir=options.workdir, manager=options.manager)
+
+    # Initialize the structure and pseudos
+    structure = abilab.Structure.from_file("primitive.cif")
+
+    pseudos = ["pseudo1.psp8","pseudo2.psp8"]
+
+    # Relaxation of the unit cell 
+    relax_input = abilab.AbinitInput(structure, pseudos=pseudos)
+
+    relax_input.set_vars(
+        ecut=45,
+        ecutsm=0.5,
+        kptopt=1,
+        ngkpt=[10, 10, 10],
+        shiftk=[0.5, 0.5, 0.5],
+        toldfe=1e-12,
+        tolmxf=1e-5,
+        diemac=12.0,
+        optcell=2,
+        ionmov=22,
+        ntime=100,
+        nstep=300,
+        nspinor=1,
+        dilatmx=1.15)
+
+    # Initialize the relax work and add the relaxation task
+    work_relax = flowtk.Work()
+    work_relax.register_relax_task(relax_input)
+    flow.register_work(work_relax)
+
+    return flow
+
+@flowtk.flow_main
+def main(options):
+    """
+    This is our main function that will be invoked by the script.
+    flow_main is a decorator implementing the command line interface.
+    Command line args are stored in `options`.
+    """
+
+    return build_flow(options)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+----
+
