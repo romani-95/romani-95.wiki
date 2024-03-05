@@ -1,0 +1,64 @@
+For more informations about workflows, please see https://abinit.github.io/abipy_book/flows.html
+
+To run a workflow (WF) with abipy, you need 4 files:
+
+* the **manager.yml** file (in ~/.abinit/abipy or in the WF directory):
+
+_The **manager.yml** takes care of task submission. This includes the creation of the submission script, the initialization of the environment as well as the optimization of the parallel algorithms (number of MPI processes, number of OpenMP threads, automatic parallelization_ (For more infos: https://abinit.github.io/abipy/workflows/taskmanager.html)
+
+Example of **manager.yml** for Lucia:
+----
+hardware: &hardware
+##############################################
+   num_nodes: 270
+   sockets_per_node: 2
+   cores_per_socket: 64
+   mem_per_node: 256Gb
+
+job: &job
+    mpi_runner: srun
+    mpi_runner_options: --mpi=cray_shasta
+    shell_runner: None
+    pre_run:
+            - source /gpfs/home/acad/ucl-modl/rclaes/codes/ml_files/modules.txt
+            - export PATH=/gpfs/home/acad/ucl-modl/rclaes/codes/abinit_modified/abinit-9.8.4/src/98_main:$PATH
+
+policy:
+        autoparal: 0
+
+qadapters:
+  - priority: 1
+    queue:
+       qtype: slurm
+       qname: batch
+       qparams:
+          account: htforft
+
+    limits:
+       timelimit: 48:00:00
+       min_cores: 112
+       max_cores: 112
+       max_mem_per_proc: 3900
+       min_mem_per_proc: 3900
+    hardware: *hardware
+    job: *job
+----
+
+Example of **manager.yml** for BlueBEAR:
+----
+
+----
+
+* the **scheduler.yml** file (in ~/.abinit/abipy):
+----
+seconds: 30   # number of seconds to wait.
+
+max_njobs_inqueue: 500   # max number of jobs in the queue  
+max_nlaunches: 200 
+----
+
+
+
+
+
+
