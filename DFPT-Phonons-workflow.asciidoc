@@ -1,0 +1,58 @@
+----
+import sys
+import os
+import abipy.abilab as abilab
+import abipy.data as abidata
+from abipy.abilab import abiopen
+
+from abipy import flowtk
+from abipy.flowtk.eph_flows import EphPotFlow
+
+def build_flow(options):
+
+    # Working directory (default is the name of the script with '.py' removed and "run_" replaced by "flow_")
+    if not options.workdir:
+        options.workdir = os.path.basename(sys.argv[0]).replace(".py", "").replace("run_", "flow_")
+
+    kx, ky, kz = 6, 6, 5 # This will determine basic dimensions of all other meshes
+
+    # Initialize structure and pseudos
+    structure = abilab.Structure.from_file("../relaxation/flow_relaxation_PBEsol_tight/w0/t0/run.abo")
+
+    pseudos = ["/gpfs/home/acad/ucl-modl/rclaes/pseudos/GUIDO_phonons/Sb.psp8","/gpfs/home/acad/ucl-modl/rclaes/pseudos/GUIDO_phonons/O.psp8"]
+    # scf input for the ground state needed for the WFK
+    scf_input = abilab.AbinitInput(structure, pseudos)
+    scf_input.set_vars(
+        ecut=44,
+        nband=60,
+        nbdbuf=0,
+        tolvrs=1e-12,
+        prtwf=1,
+        prtden=1,
+        nstep=300,
+        ngkpt=[kx, ky, kz],
+        shiftk=[0.0, 0.0, 0.0],
+        nspinor = 1,
+    )
+
+    ddb_ngqpt = [kx, ky, kz]
+    flow = flowtk.PhononFlow.from_scf_input(options.workdir, scf_input, ddb_ngqpt,
+                                              with_becs=True, with_quad=False)
+
+
+    return flow
+
+@flowtk.flow_main
+def main(options):
+    """
+    This is our main function that will be invoked by the script.
+    flow_main is a decorator implementing the command line interface.
+    Command line args are stored in `options`.
+    """
+
+    return build_flow(options)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+----
