@@ -74,6 +74,7 @@ if __name__ == "__main__":
 ----
 
 _**Description of some important tags:**_ +
+
 https://docs.abinit.org/variables/basic/#ecut[ecut]: the kinetic energy cutoff in **Hartree** (1 Ha = 27.2113845 eV) +
 https://docs.abinit.org/variables/basic/#ngkpt[ngkpt]: the k-point grid (only relevant if https://docs.abinit.org/variables/basic/#kptopt[kptopt] >=0) +
 https://docs.abinit.org/variables/basic/#toldfe[toldfe]: tolerance of the difference of total energy (causing the SCF cycle to stop); 1e-12 is often enough (see also toldff, tolrff, tolvrs and tolwfr that are aimed for the same goal) + 
