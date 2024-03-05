@@ -73,12 +73,12 @@ if __name__ == "__main__":
 
 ----
 
-Description of some important tag: +
+_**Description of some important tags:**_ +
 https://docs.abinit.org/variables/basic/#ecut[ecut]: the kinetic energy cutoff in **Hartree** (1 Ha = 27.2113845 eV) +
 https://docs.abinit.org/variables/basic/#ngkpt[ngkpt]: the k-point grid (only relevant if https://docs.abinit.org/variables/basic/#kptopt[kptopt] >=0) +
 https://docs.abinit.org/variables/basic/#toldfe[toldfe]: tolerance of the difference of total energy (causing the SCF cycle to stop); 1e-12 is often enough (see also toldff, tolrff, tolvrs and tolwfr that are aimed for the same goal) + 
 https://docs.abinit.org/variables/rlx/#tolmxf[tolmxf]: tolerance on the maximal force (causing the structural relaxation iterations to stop); 1e-5 is often enough +
 https://docs.abinit.org/variables/rlx/#optcell[optcell]: optcell = 0 just move the atoms; optcell = 1 move the volume only; optcell = 2 full optimization of cell geometry + 
 https://docs.abinit.org/variables/rlx/#ionmov[ionmov]: choice of the algorithm that control the displacements ; 22 or 2 are usually used (based on Broyden-Fletcher-Goldfarb-Shanno minimization (BFGS)) + 
-https://docs.abinit.org/variables/gstate/#nspinor[nspinor]: 1 for non-SOC ; 2 for SOC activated (need specific pseudos ; NC FR on the PseudoDojo)
+https://docs.abinit.org/variables/gstate/#nspinor[nspinor]: 1 for non-SOC ; 2 for SOC activated (need specific pseudos ; NC FR on the http://www.pseudo-dojo.org/[Pseudo-dojo])
 
