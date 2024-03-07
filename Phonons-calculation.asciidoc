@@ -1,0 +1,10 @@
+Phonons usually need to be computed with a minimum density of approximately 1500 points per reciprocal atoms (REF GUIDO). In order to determine the ngkpt needed for your calculation to respect this rules, you can use this script
+
+----
+from abipy.abilab import abiopen
+import pymatgen.io.abinit.abiobjects as aobj
+
+structure = abiopen('primitive.cif')
+scf_ksampling = aobj.KSampling.automatic_density(structure, kppa=1500, chksymbreak=0)
+print(scf_ksampling)
+----
