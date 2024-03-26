@@ -46,7 +46,36 @@ qadapters:
 
 Example of **manager.yml** for BlueBEAR:
 ----
+qadapters:
+  - priority: 1
+    queue:
+       qtype: slurm
+       qname: icelake-shared
+       qparams:
+          account: scanlodo-wide-gap-oxides
+          nodes: 1
 
+    job:
+       modules:
+           - bear-apps/2022a
+           - ABINIT/9.10.5-intel-2022a
+       mpi_runner: /rds/bear-apps/2022a/EL8-ice/software/impi/2021.6.0-intel-compilers-2022.1.0/mpi/2021.6.0/bin/mpirun
+       shell_runner: None
+       pre_run:
+           - ulimit -s unlimited
+
+    limits:
+       timelimit: 48:00:00
+       min_cores: 36
+       max_cores: 36
+       max_mem_per_proc: 4096
+       min_mem_per_proc: 4096
+
+    hardware:
+        num_nodes: 104
+        sockets_per_node: 2
+        cores_per_socket: 36
+        mem_per_node: 512Gb
 ----
 
 * the **scheduler.yml** file (in ~/.abinit/abipy):
