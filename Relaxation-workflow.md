@@ -94,7 +94,7 @@ _**Description of some important tags:**_
 * [nspinor](https://docs.abinit.org/variables/gstate/#nspinor): 1 for non-SOC ; 2 for SOC activated (need specific pseudos ; NC FR on the [Pseudo-dojo](http://www.pseudo-dojo.org/))
 
 It is highly recommended to check out the utility of the other tags on the Abinit website!
-
+***
 You can then create your workflow using:
 ```
 python run_relax.py
