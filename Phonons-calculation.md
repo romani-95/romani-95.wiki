@@ -1,4 +1,4 @@
-In this section, we will look at how to create and run a DFPT phonon calculation using an abipy workflow. For more infos about phonon calculations with Abinit, please see https://docs.abinit.org/tutorial/rf1/ and https://docs.abinit.org/tutorial/rf2/
+In this section, we will look at how to create and run a DFPT phonon calculation using an abipy workflow. For more infos about phonon calculations with Abinit, please see https://docs.abinit.org/tutorial/rf1/ and https://docs.abinit.org/tutorial/rf2/ .
 
 For this workflow, **you'll need a relaxed structure** (from the relaxation workflow for example), **the corresponding pseudos** (see the relaxation workflow section for more informations about the pseudos needed). You'll also need to choose **a k-point grid**. It is always better to perform a convergence study but DFPT phonons calculation can be quite demanding in terms of computational resources. Usually, a minimum density of approximately 1500 points per reciprocal atoms is considered enough to obtain converged phonons (https://www.nature.com/articles/sdata201865). In order to determine the k-point grid needed for your calculation, you can use this script:
 
@@ -10,4 +10,101 @@ structure = abiopen('primitive.cif')
 scf_ksampling = aobj.KSampling.automatic_density(structure, kppa=1500, chksymbreak=0)
 print(scf_ksampling)
 ```
+***
+First of all, we're going to create a directory where we can carry out our phonons calculation.
+```
+mkdir phonons_WF
+```
+In this directory, you will add a file that will be used to create the workflow. We'll call it run_phonons.py in this tutorial. Here is an example:
+```
+import sys
+import os
+import abipy.abilab as abilab
+import abipy.data as abidata
+from abipy.abilab import abiopen
 
+from abipy import flowtk
+from abipy.flowtk.eph_flows import EphPotFlow
+
+def build_flow(options):
+    # Working directory (default is the name of the script with '.py' removed and "run_" replaced by "flow_")
+    if not options.workdir:
+        options.workdir = os.path.basename(sys.argv[0]).replace(".py", "").replace("run_", "flow_")
+
+    kx, ky, kz = 2, 2, 2 # This will determine basic dimensions of all other meshes 
+
+    # Initialize the structure and pseudos
+    structure = abilab.Structure.from_file("primitive.cif")
+    pseudos = ["pseudo1.psp8","pseudo2.psp8"]
+
+    # scf input for the ground state needed for the WFK
+    scf_input = abilab.AbinitInput(structure, pseudos)
+    scf_input.set_vars(
+        ecut=ddb.header.ecut,
+        nband=30,    # trop de bandes, difficile à converger
+        nbdbuf=0,
+        tolvrs=1e-12,
+        prtwf=1,
+        prtden=1,
+        nstep=300,
+        ngkpt=[kx, ky, kz],
+        shiftk=[0.0, 0.0, 0.0],
+        nspinor=1,
+    )
+
+    ddb_ngqpt = [kx, ky, kz]
+
+    flow = flowtk.PhononFlow.from_scf_input(options.workdir, scf_input, ddb_ngqpt,
+                                            with_becs=True, with_quad=False)
+
+
+    return flow
+
+
+@flowtk.flow_main
+def main(options):
+    """
+    This is our main function that will be invoked by the script.
+    flow_main is a decorator implementing the command line interface.
+    Command line args are stored in `options`.
+    """
+
+    return build_flow(options)
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+Don't forget to enter the correct path for your pseudopotentials and your cif but also the good k-point grid! Another important tag to adapt is [nband](https://docs.abinit.org/variables/basic/#nband). In the case of phonon calculations, a nband value equal to the number of occupied bands seems to help the convergence. Most of the tags have been discussed in the section on relaxation but it is highly recommended to check out the utility of the other tags on the Abinit website!
+***
+In the same way as for the relaxation, you can then create your workflow using:
+```
+python run_phonons.py
+```
+Some clusters allow you to do this directly, but sometimes you need to be on an interactive node. Alternatively, you can use a submission script, here's an example for BlueBear:
+```
+#!/bin/bash
+
+#SBATCH --job-name=flow_create
+#SBATCH --ntasks=1
+#SBATCH --mem-per-cpu=3950
+#SBATCH --time=0-00:10:00
+#SBATCH --qos=bbshort
+
+# Load Modules
+module --force purge
+module load bear-apps/2022a
+module load ABINIT/9.10.5-intel-2022a
+
+# OpenMp Environment
+export OMP_NUM_THREADS=1
+# Commands before execution
+ulimit -s unlimited
+
+source ~/.bashrc
+conda activate abienv
+
+python run_phonons.py
+
+echo "--"
+```
+Now you should have a new folder created containing 
