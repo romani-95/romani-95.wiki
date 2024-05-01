@@ -2,7 +2,7 @@ In this section, we will look at how to create and run a relaxation calculation 
 
 To perform this relaxation, you will need a primitive cif (e.g. from the https://next-gen.materialsproject.org/) and the corresponding pseudos (from the http://www.pseudo-dojo.org/). It is strongly recommended to use norm-conserving pseudopotentials in the psp8 format and not PAW pseudopotentials as used in VASP. On the Pseudo-Dojo website, you have several choices:
 
-(1) the type of pseudos: NC SR (norm-conserving scalar relativistic for classic claculations) or NC FR (norm-conserving full relativistic for SOC calculations for instance). The latest version is always recommended.
+(1) the type of pseudos: NC SR (norm-conserving scalar relativistic for classic calculations) or NC FR (norm-conserving full relativistic for SOC calculations for instance). The latest version is always recommended.
 
 (2) the exchange-correlation (XC) functional: PBE, PBEsol or LDA
 
