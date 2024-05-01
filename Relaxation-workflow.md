@@ -1,10 +1,21 @@
+In this section, we will look at how to create and run a relaxation calculation using an abipy workflow. In this case, the use of a workflow is probably a bit overkill (it is only one calculation) but it will help you get familiar with these workflows.
+
+To perform this relaxation, you will need a primitive cif (e.g. from the https://next-gen.materialsproject.org/) and the corresponding pseudos (from the http://www.pseudo-dojo.org/). It is strongly recommended to use norm-conserving pseudopotentials in the psp8 format and not PAW pseudopotentials as used in VASP. On the Pseudo-Dojo website, you have several choices:
+
+(1) the type of pseudos: NC SR (norm-conserving scalar relativistic for classic claculations) or NC FR (norm-conserving full relativistic for SOC calculations for instance). The latest version is always recommended.
+
+(2) the exchange-correlation (XC) functional: PBE, PBEsol or LDA
+
+First of all, we're going to create a directory where we can carry out our relaxation.
+```
+mkdir relax_WF
+```
+
 Example of .py file to create a relaxation flow with Abipy. 
 
-You will need a primitive cif (e.g. from the https://next-gen.materialsproject.org/[MaterialsProject]) and the corresponding pseudos (e.g. from the http://www.pseudo-dojo.org/[Pseudo-dojo]).
+You will need a primitive cif (e.g. from the https://next-gen.materialsproject.org/) and the corresponding pseudos (e.g. from the http://www.pseudo-dojo.org/).
 
-
-
-----
+```
 #!/usr/bin/env python
 r"""
 Flow for the relaxation 
@@ -71,7 +82,7 @@ def main(options):
 if __name__ == "__main__":
     sys.exit(main())
 
-----
+```
 
 _**Description of some important tags:**_ +
 
