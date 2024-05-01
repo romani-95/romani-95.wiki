@@ -151,4 +151,4 @@ abirun.py flow_ph scheduler > sched.stdout
 
 echo "--"
 ```
-All you have to do is submit the job and your relaxation is launched!
+All you have to do is submit the job and your relaxation workflow is launched!
