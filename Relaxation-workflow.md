@@ -95,3 +95,34 @@ _**Description of some important tags:**_
 
 It is highly recommended to check out the utility of the other tags on the Abinit website!
 
+You can then create your workflow using:
+```
+python relax.py
+```
+Some clusters allow you to do this directly, but sometimes you need to be on an interactive node. Alternatively, you can use a submission script, here's an example for BlueBear:
+```
+#!/bin/bash
+
+#SBATCH --job-name=flow_create
+#SBATCH --ntasks=1
+#SBATCH --mem-per-cpu=3950
+#SBATCH --time=0-00:10:00
+
+# Load Modules
+module --force purge
+module load bear-apps/2022a
+module load ABINIT/9.10.5-intel-2022a
+
+# OpenMp Environment
+export OMP_NUM_THREADS=1
+# Commands before execution
+ulimit -s unlimited
+
+source ~/.bashrc
+conda activate abienv
+
+python relax.py
+
+echo "--"
+```
+Now you should have a new folder created containing a **_work_** (w0) which contains a **_task_** (t0). In this t0 folder, you can find a run.abi file containing the relaxation inputs as well as job.sh file which will be used to run the calculation.
