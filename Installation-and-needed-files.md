@@ -9,9 +9,9 @@ conda install numpy scipy netcdf4
 conda install abipy
 ```
 
-To run a workflow (WF) with abipy, you need 4 files:
+Next, you will need to add 2 important files that will be used for workflows in specific location:
 
-* the **manager.yml** file (in ~/.abinit/abipy or in the WF directory):
+* the **manager.yml** file (in ~/.abinit/abipy or in the workflow directory):
 
 _The **manager.yml** takes care of task submission. This includes the creation of the submission script, the initialization of the environment as well as the optimization of the parallel algorithms (number of MPI processes, number of OpenMP threads, automatic parallelization_ (For more infos: https://abinit.github.io/abipy/workflows/taskmanager.html)
 
