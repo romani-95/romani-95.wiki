@@ -11,7 +11,7 @@ First of all, we're going to create a directory where we can carry out our relax
 ```
 mkdir relax_WF
 ```
-In this directory, you will add a file that will be used to create the workflow. We'll call it _**relax.py**_ in this tutorial. Here is an example:
+In this directory, you will add a file that will be used to create the workflow. We'll call it _**run_relax.py**_ in this tutorial. Here is an example:
 
 ```
 #!/usr/bin/env python
@@ -97,7 +97,7 @@ It is highly recommended to check out the utility of the other tags on the Abini
 
 You can then create your workflow using:
 ```
-python relax.py
+python run_relax.py
 ```
 Some clusters allow you to do this directly, but sometimes you need to be on an interactive node. Alternatively, you can use a submission script, here's an example for BlueBear:
 ```
@@ -121,8 +121,34 @@ ulimit -s unlimited
 source ~/.bashrc
 conda activate abienv
 
-python relax.py
+python run_relax.py
 
 echo "--"
 ```
 Now you should have a new folder created containing a **_work_** (w0) which contains a **_task_** (t0). In this t0 folder, you can find a run.abi file containing the relaxation inputs as well as job.sh file which will be used to run the calculation.
+
+Now we can go back to our main relax_WF directory and add a new submission script that will run the workflow. Here's an example for BlueBear:
+```
+#!/bin/bash
+
+#SBATCH --ntasks=1
+#SBATCH --time=2-0:0:0
+#SBATCH --account=scanlodo-wide-gap-oxides
+#SBATCH --qos=bbdefault
+##SBATCH --mail-type=ALL
+#SBATCH --mem-per-cpu=4096
+#SBATCH --nodes=1
+
+# Load Modules
+module --force purge
+module load bear-apps/2022a
+module load ABINIT/9.10.5-intel-2022a
+
+source ~/.bashrc
+conda activate abienv
+
+abirun.py flow_ph scheduler > sched.stdout
+
+echo "--"
+```
+All you have to do is submit the job and your relaxation is launched!
