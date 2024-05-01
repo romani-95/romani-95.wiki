@@ -1,5 +1,14 @@
 For more informations about workflows, please see https://abinit.github.io/abipy_book/flows.html
 
+To run calculations with Abinit via workflows, you need to install Abipy (https://github.com/abinit/abipy) first. It is advisable to do this in a new environment:
+```
+conda create --name abienv python=3.11
+conda activate abienv
+conda config --add channels conda-forge
+conda install numpy scipy netcdf4
+conda install abipy
+```
+
 To run a workflow (WF) with abipy, you need 4 files:
 
 * the **manager.yml** file (in ~/.abinit/abipy or in the WF directory):
@@ -7,7 +16,7 @@ To run a workflow (WF) with abipy, you need 4 files:
 _The **manager.yml** takes care of task submission. This includes the creation of the submission script, the initialization of the environment as well as the optimization of the parallel algorithms (number of MPI processes, number of OpenMP threads, automatic parallelization_ (For more infos: https://abinit.github.io/abipy/workflows/taskmanager.html)
 
 Example of **manager.yml** for Lucia:
-----
+```
 hardware: &hardware
 ##############################################
    num_nodes: 270
@@ -42,10 +51,10 @@ qadapters:
        min_mem_per_proc: 3900
     hardware: *hardware
     job: *job
-----
+```
 
 Example of **manager.yml** for BlueBEAR:
-----
+```
 qadapters:
   - priority: 1
     queue:
@@ -76,15 +85,15 @@ qadapters:
         sockets_per_node: 2
         cores_per_socket: 36
         mem_per_node: 512Gb
-----
+```
 
 * the **scheduler.yml** file (in ~/.abinit/abipy):
-----
+```
 seconds: 30   # number of seconds to wait.
 
 max_njobs_inqueue: 500   # max number of jobs in the queue  
 max_nlaunches: 200 
-----
+```
 
 
 
