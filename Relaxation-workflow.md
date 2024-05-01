@@ -81,6 +81,7 @@ if __name__ == "__main__":
     sys.exit(main())
 
 ```
+Don't forget to enter the correct path for your pseudopotentials and your cif! 
 
 _**Description of some important tags:**_
 
