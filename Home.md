@@ -4,7 +4,7 @@ Here we'll just look at the main steps involved in achieving e-ph mobility throu
 
 For the various tasks described here, you'll need Abinit and Abipy (https://github.com/abinit/abipy).
 
-1. Use of workflows with Abipy
+1. Installation and needed files
 2. Relaxation workflow
 3. DFTP Phonon workflow
 4. (Quadrupole workflow)
