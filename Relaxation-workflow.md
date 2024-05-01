@@ -6,14 +6,12 @@ To perform this relaxation, you will need a primitive cif (e.g. from the https:/
 
 (2) the exchange-correlation (XC) functional: PBE, PBEsol or LDA
 
+***
 First of all, we're going to create a directory where we can carry out our relaxation.
 ```
 mkdir relax_WF
 ```
-
-Example of .py file to create a relaxation flow with Abipy. 
-
-You will need a primitive cif (e.g. from the https://next-gen.materialsproject.org/) and the corresponding pseudos (e.g. from the http://www.pseudo-dojo.org/).
+In this directory, you will add a file that will be used to create the workflow. We'll call it _**relax.py**_ in this tutorial. Here is an example:
 
 ```
 #!/usr/bin/env python
@@ -84,13 +82,15 @@ if __name__ == "__main__":
 
 ```
 
-_**Description of some important tags:**_ +
+_**Description of some important tags:**_
 
-https://docs.abinit.org/variables/basic/#ecut[ecut]: the kinetic energy cutoff in **Hartree** (1 Ha = 27.2113845 eV) +
-https://docs.abinit.org/variables/basic/#ngkpt[ngkpt]: the k-point grid (only relevant if https://docs.abinit.org/variables/basic/#kptopt[kptopt] >=0) +
-https://docs.abinit.org/variables/basic/#toldfe[toldfe]: tolerance of the difference of total energy (causing the SCF cycle to stop); 1e-12 is often enough (see also toldff, tolrff, tolvrs and tolwfr that are aimed for the same goal) + 
-https://docs.abinit.org/variables/rlx/#tolmxf[tolmxf]: tolerance on the maximal force (causing the structural relaxation iterations to stop); 1e-5 is often enough +
-https://docs.abinit.org/variables/rlx/#optcell[optcell]: optcell = 0 just move the atoms; optcell = 1 move the volume only; optcell = 2 full optimization of cell geometry + 
-https://docs.abinit.org/variables/rlx/#ionmov[ionmov]: choice of the algorithm that control the displacements ; 22 or 2 are usually used (based on Broyden-Fletcher-Goldfarb-Shanno minimization (BFGS)) + 
-https://docs.abinit.org/variables/gstate/#nspinor[nspinor]: 1 for non-SOC ; 2 for SOC activated (need specific pseudos ; NC FR on the http://www.pseudo-dojo.org/[Pseudo-dojo])
+* [ecut](https://docs.abinit.org/variables/basic/#ecut): the kinetic energy cutoff in **Hartree** (1 Ha = 27.2113845 eV)
+* [ngkpt](https://docs.abinit.org/variables/basic/#ngkpt): the k-point grid (only relevant if [kptopt](https://docs.abinit.org/variables/basic/#kptopt) >=0) 
+* [toldfe](https://docs.abinit.org/variables/basic/#toldfe): tolerance of the difference of total energy (causing the SCF cycle to stop); 1e-12 is often enough (see also toldff, tolrff, tolvrs and tolwfr that are aimed for the same goal) 
+* [tolmxf](https://docs.abinit.org/variables/rlx/#tolmxf): tolerance on the maximal force (causing the structural relaxation iterations to stop); 1e-5 is often enough
+* [optcell](https://docs.abinit.org/variables/rlx/#optcell): optcell = 0 just move the atoms; optcell = 1 move the volume only; optcell = 2 full optimization of cell geometry
+* [ionmov](https://docs.abinit.org/variables/rlx/#ionmov): choice of the algorithm that control the displacements ; 22 or 2 are usually used (based on Broyden-Fletcher-Goldfarb-Shanno minimization (BFGS))  
+* [nspinor](https://docs.abinit.org/variables/gstate/#nspinor): 1 for non-SOC ; 2 for SOC activated (need specific pseudos ; NC FR on the [Pseudo-dojo](http://www.pseudo-dojo.org/))
+
+It is highly recommended to check out the utility of the other tags on the Abinit website!
 
