@@ -7,6 +7,6 @@ For the various tasks described here, you'll need Abinit and Abipy (https://gith
 1. Use of workflows with Abipy
 2. Relaxation workflow
 3. DFTP Phonon workflow
-4. Quadrupole workflow
+4. (Quadrupole workflow)
 5. E-ph transport workflow 
 
