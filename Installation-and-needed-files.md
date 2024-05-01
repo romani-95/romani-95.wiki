@@ -1,5 +1,7 @@
 For more informations about workflows, please see https://abinit.github.io/abipy_book/flows.html
 
+### Abipy
+
 To run calculations with Abinit via workflows, you need to install Abipy (https://github.com/abinit/abipy) first. It is advisable to do this in a new environment:
 ```
 conda create --name abienv python=3.11
@@ -9,11 +11,12 @@ conda install numpy scipy netcdf4
 conda install abipy
 ```
 
+### manager.yml & scheduler.yml
 Next, you will need to add 2 important files that will be used for workflows in specific location:
 
 * the **manager.yml** file (in ~/.abinit/abipy or in the workflow directory):
 
-_The **manager.yml** takes care of task submission. This includes the creation of the submission script, the initialization of the environment as well as the optimization of the parallel algorithms (number of MPI processes, number of OpenMP threads, automatic parallelization_ (For more infos: https://abinit.github.io/abipy/workflows/taskmanager.html)
+_The **manager.yml** takes care of task submission. This includes the creation of the submission script, the initialization of the environment as well as the optimization of the parallel algorithms (number of MPI processes, number of OpenMP threads, automatic parallelization)_ (For more infos: https://abinit.github.io/abipy/workflows/taskmanager.html)
 
 Example of **manager.yml** for Lucia:
 ```
