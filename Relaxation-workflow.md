@@ -81,7 +81,7 @@ if __name__ == "__main__":
     sys.exit(main())
 
 ```
-Don't forget to enter the correct path for your pseudopotentials and your cif! 
+Don't forget to enter the correct path for your pseudopotentials and your cif! Also, adapt the k-grid (ngkpt) accordingly to your convergence study. 
 
 _**Description of some important tags:**_
 
