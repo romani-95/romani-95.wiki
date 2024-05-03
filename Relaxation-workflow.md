@@ -7,6 +7,7 @@ To perform this relaxation, you will need a primitive cif (e.g. from the https:/
 (2) the exchange-correlation (XC) functional: PBE, PBEsol or LDA
 
 ***
+### Workflow creation and launch
 First of all, we're going to create a directory where we can carry out our relaxation.
 ```
 mkdir relax_WF
@@ -153,7 +154,7 @@ echo "--"
 ```
 All you have to do is submit the job and your relaxation workflow is launched!
 ***
-_**Analysis of the outputs:**_
+### Analysis of the outputs
 
 When the relaxation is complete, you should have several new files in the  ```/flow_relax/w0/t0/``` folder. The most interesting ones are run.log and run.abo and the out_HIST.nc in the ```/flow_relax/w0/t0/outdata```. If the calculation went smoothly, you should get a message similar to the following at the end of the run.abo:
 ```
