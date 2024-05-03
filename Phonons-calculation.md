@@ -40,7 +40,7 @@ def build_flow(options):
     # scf input for the ground state needed for the WFK
     scf_input = abilab.AbinitInput(structure, pseudos)
     scf_input.set_vars(
-        ecut=ddb.header.ecut,
+        ecut=45,
         nband=30,    # trop de bandes, difficile à converger
         nbdbuf=0,
         tolvrs=1e-12,
@@ -74,7 +74,9 @@ def main(options):
 if __name__ == "__main__":
     sys.exit(main())
 ```
-Don't forget to enter the correct path for your pseudopotentials and your cif but also the good k-point grid! Another important tag to adapt is [nband](https://docs.abinit.org/variables/basic/#nband). In the case of phonon calculations, a nband value equal to the number of occupied bands seems to help the convergence. Most of the tags have been discussed in the section on relaxation but it is highly recommended to check out the utility of the other tags on the Abinit website!
+Don't forget to enter the correct path for your pseudopotentials and your cif but also the good k-point grid! Another important tag to adapt is [nband](https://docs.abinit.org/variables/basic/#nband). In the case of phonon calculations, a nband value equal to the number of occupied bands seems to help the convergence. In order to determine the number of occupied bands, you can check the run.abo from your relaxation: ```nband``` is the total number of bands used in the calculation and ```occ``` shows the number of electrons per bands. 
+
+Most of the tags have been discussed in the section on relaxation but it is highly recommended to check out the utility of the other tags on the Abinit website!
 ***
 In the same way as for the relaxation, you can then create your workflow using:
 ```
