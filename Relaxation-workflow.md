@@ -152,3 +152,35 @@ abirun.py flow_ph scheduler > sched.stdout
 echo "--"
 ```
 All you have to do is submit the job and your relaxation workflow is launched!
+***
+_**Analysis of the outputs:**_
+
+When the relaxation is complete, you should have several new files in the  ```/flow_relax/w0/t0/``` folder. The most interesting ones are run.log and run.abo and the out_HIST.nc in the ```/flow_relax/w0/t0/outdata```. If the calculation went smoothly, you should get a message similar to the following at the end of the run.abo:
+```
+ Calculation completed.
+.Delivered   0 WARNINGs and  13 COMMENTs to log file.
++Overall time at end (sec) : cpu=     132860.6  wall=     133396.0
+```
+If this is the case, we can then use abipy to analyse the results. For instance, you can use the following script (from https://abinit.github.io/abipy/gallery/plot_hist.html) to check the results:
+```
+from abipy.abilab import abiopen
+import abipy.data as abidata
+
+# Open the HIST file.
+# (alternatively one can use the shell and `abiopen.py OUT_HIST.nc -nb`
+# to open the file in jupyter notebook.
+hist = abiopen("outdata/out_HIST.nc")
+
+# The structure at the end of the structural relaxation.
+print(hist.final_structure)
+
+# Plot the evolution of the lattice parameters, forces, etotal, ...
+hist.plot(tight_layout=True)
+
+# For the plotly version use: hist.plotly()
+
+# Plot the total energy at the different relaxation steps.
+hist.plot_energies(tight_layout=True)
+
+hist.close()
+```
