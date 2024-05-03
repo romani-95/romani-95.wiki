@@ -78,8 +78,8 @@ qadapters:
 
     limits:
        timelimit: 48:00:00
-       min_cores: 36
-       max_cores: 36
+       min_cores: 24
+       max_cores: 48
        max_mem_per_proc: 4096
        min_mem_per_proc: 4096
 
