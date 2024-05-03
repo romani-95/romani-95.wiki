@@ -148,7 +148,7 @@ module load ABINIT/9.10.5-intel-2022a
 source ~/.bashrc
 conda activate abienv
 
-abirun.py flow_ph scheduler > sched.stdout
+abirun.py flow_relax scheduler > sched.stdout
 
 echo "--"
 ```
