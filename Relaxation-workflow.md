@@ -48,7 +48,7 @@ def build_flow(options):
         ecutsm=0.5,
         kptopt=1,
         ngkpt=[10, 10, 10],
-        shiftk=[0.5, 0.5, 0.5],
+        shiftk=[0.0, 0.0, 0.0],
         toldfe=1e-12,
         tolmxf=1e-5,
         diemac=12.0,
