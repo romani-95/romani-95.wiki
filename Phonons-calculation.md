@@ -15,7 +15,7 @@ First of all, we're going to create a directory where we can carry out our phono
 ```
 mkdir phonons_WF
 ```
-In this directory, you will add a file that will be used to create the workflow. We'll call it run_phonons.py in this tutorial. Here is an example:
+In this directory, you will add a file that will be used to create the workflow. We'll call it run_phonons.py in this tutorial. Here is an example based on https://abinit.github.io/abipy/flow_gallery/run_phonons.html:
 ```
 import sys
 import os
@@ -111,4 +111,30 @@ python run_phonons.py
 
 echo "--"
 ```
-Now you should have a new folder created containing 
+Now you should have a new folder created containing 2 "works" (w0 et w1). The first work w0 contains a ground-state task (w0/t0) that produces the wavefunction (WFK) file used in DFPT. Then in w1, we have multiple tasks that are generated automatically in order to compute the dynamical matrix on a [kx, ky, kz] mesh. Symmetries are taken into account: only q-points in the irredutible Brillouin zone (IBZ) are generated and for each q-point only the independent atomic perturbations are computed. 
+
+Now we can go back to our main phonons_WF directory and add a new submission script that will run the workflow. Here's an example for BlueBear:
+```
+#!/bin/bash
+
+#SBATCH --ntasks=1
+#SBATCH --time=2-0:0:0
+#SBATCH --account=scanlodo-wide-gap-oxides
+#SBATCH --qos=bbdefault
+##SBATCH --mail-type=ALL
+#SBATCH --mem-per-cpu=4096
+#SBATCH --nodes=1
+
+# Load Modules
+module --force purge
+module load bear-apps/2022a
+module load ABINIT/9.10.5-intel-2022a
+
+source ~/.bashrc
+conda activate abienv
+
+abirun.py flow_phonons scheduler > sched.stdout
+
+echo "--"
+```
+All you have to do is submit the job and your phonons workflow is launched! 
