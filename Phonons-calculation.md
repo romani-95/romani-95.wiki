@@ -148,9 +148,17 @@ Completed on: Sat May  4 07:59:01 2024
 Elapsed time: 17:18:00.267430
 Flow completed successfully
 ```
-If this is the case, you should have 2 important files in the directory ```flow_phonons/w1/outdata```: the _**out_DDB**_ and _**out_DVDB**_ files. The out_DDB will allow us to plot the band structure, while out_DVDB will be used mainly for transport calculations. 
+If this is the case, you should have 2 important files in the directory ```flow_phonons/w1/outdata```: the _**out_DDB**_ and _**out_DVDB**_ files. The out_DDB will allow us to plot the band structure, while out_DVDB will be used mainly for transport calculations in our case. 
 
+```
+# Call anaddb to compute phonon bands and DOS. Return PHBST and PHDOS netcdf files.
+phbstnc, phdosnc = ddb.anaget_phbst_and_phdos_files(
+    ndivsm=20, nqsmall=20, lo_to_splitting=True, asr=2, chneut=1, dipdip=1, dos_method="tetra")
 
+# Extract phbands and phdos from the netcdf object.
+phbands = phbstnc.phbands
+phdos = phdosnc.phdos
+```
 
 
 For more information on the DDB file and what you can do with it, please see https://abinit.github.io/abipy_book/ddb.html.
