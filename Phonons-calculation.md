@@ -138,3 +138,13 @@ abirun.py flow_phonons scheduler > sched.stdout
 echo "--"
 ```
 All you have to do is submit the job and your phonons workflow is launched! You can track the progress of your calculations using the ```sched.stdout``` file.
+***
+###Analysis of the outputs
+If all the calculations went well, you should normally have a similar message in the ```sched.stdout``` file in the directory _**flow_phonons**_:
+```
+Submitted on: Fri May  3 14:41:00 2024
+Completed on: Sat May  4 07:59:01 2024
+Elapsed time: 17:18:00.267430
+Flow completed successfully
+```
+If this is the case, you should have 2 important files in the directory 
