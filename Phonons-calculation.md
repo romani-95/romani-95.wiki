@@ -156,7 +156,8 @@ In order to plot the phonon band structure, you can use the following script (fo
 from abipy import abilab                                                                                         
 import abipy.data as abidata                                                                                     
 import os      
-                                                                                                                                                                                                                   ddb_filepath = "flow_phonons/w1/outdata/out_DDB"                                                              
+                                                                                                                                                                                                                   
+ddb_filepath = "flow_phonons/w1/outdata/out_DDB"                                                              
 ddb = abilab.abiopen(ddb_filepath)             
                                                                                                
 # Call anaddb to compute phonon bands and DOS. Return PHBST and PHDOS netcdf files.
