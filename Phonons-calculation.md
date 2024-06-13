@@ -150,7 +150,15 @@ Flow completed successfully
 ```
 If this is the case, you should have 2 important files in the directory ```flow_phonons/w1/outdata```: the _**out_DDB**_ and _**out_DVDB**_ files. The out_DDB will allow us to plot the band structure, while out_DVDB will be used mainly for transport calculations in our case. 
 
+In order to plot the phonon band structure, you can use the following script (for Bluebear, you will probably need to run this on an interactive node, see https://docs.bear.bham.ac.uk/bluebear/interactive/)
+
 ```
+from abipy import abilab                                                                                         
+import abipy.data as abidata                                                                                     
+import os      
+                                                                                                                                                                                                                   ddb_filepath = "flow_phonons/w1/outdata/out_DDB"                                                              
+ddb = abilab.abiopen(ddb_filepath)             
+                                                                                               
 # Call anaddb to compute phonon bands and DOS. Return PHBST and PHDOS netcdf files.
 phbstnc, phdosnc = ddb.anaget_phbst_and_phdos_files(
     ndivsm=20, nqsmall=20, lo_to_splitting=True, asr=2, chneut=1, dipdip=1, dos_method="tetra")
