@@ -12,7 +12,7 @@ It is strongly recommended to use norm-conserving pseudopotentials in the **psp8
 ![image](https://github.com/romani-95/romani-95/assets/84527701/2575c2b7-1bb8-4a39-be8d-68446e73ca0d)
 
 ***
-### Workflow creation and launch
+### Workflow creation
 First of all, we're going to create a directory where we can carry out our relaxation.
 ```
 mkdir relax_WF
