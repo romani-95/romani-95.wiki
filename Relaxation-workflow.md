@@ -156,7 +156,7 @@ All you have to do is submit the job and your relaxation workflow is launched!
 ***
 ### Analysis of the outputs
 
-When the relaxation is complete, you should have several new files in the  ```/flow_relax/w0/t0/``` folder. The most interesting ones are run.log and run.abo and the out_HIST.nc in the ```/flow_relax/w0/t0/outdata```. If the calculation went smoothly, you should get a message similar to the following at the end of the run.abo:
+When the relaxation is complete, you should have several new files in the  ```/flow_relax/w0/t0/``` folder. The most interesting ones are run.log and run.abo and the out_HIST.nc in the ```/flow_relax/w0/t0/outdata/```. If the calculation went smoothly, you should get a message similar to the following at the end of the run.abo:
 ```
  Calculation completed.
 .Delivered   0 WARNINGs and  13 COMMENTs to log file.
