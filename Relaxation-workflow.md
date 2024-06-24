@@ -1,10 +1,15 @@
 In this section, we will look at how to create and run a relaxation calculation using an abipy workflow. In this case, the use of a workflow is probably a bit overkill (it is only one calculation) but it will help you get familiar with these workflows.
 
-To perform this relaxation, you will need a primitive cif (e.g. from the https://next-gen.materialsproject.org/) and the corresponding pseudos (from the http://www.pseudo-dojo.org/). It is strongly recommended to use norm-conserving pseudopotentials in the psp8 format and not PAW pseudopotentials as used in VASP. On the Pseudo-Dojo website, you have several choices:
+To perform this relaxation, you will need a primitive cif (e.g. from the https://next-gen.materialsproject.org/) and the corresponding pseudos (from the http://www.pseudo-dojo.org/). 
 
-(1) the type of pseudos: NC SR (norm-conserving scalar relativistic for classic calculations) or NC FR (norm-conserving full relativistic for SOC calculations for instance). The latest version is always recommended.
+### Pseudopotentials with ABINIT
+It is strongly recommended to use norm-conserving pseudopotentials in the **psp8** format and not PAW pseudopotentials as used in VASP. On the [Pseudo-Dojo website](http://www.pseudo-dojo.org/), you have several choices:
+
+(1) the type of pseudos: NC SR (norm-conserving scalar relativistic for classic calculations) or NC FR (norm-conserving full relativistic for SOC calculations for instance).
 
 (2) the exchange-correlation (XC) functional: PBE, PBEsol or LDA
+
+![image](https://github.com/romani-95/romani-95/assets/84527701/2575c2b7-1bb8-4a39-be8d-68446e73ca0d)
 
 ***
 ### Workflow creation and launch
@@ -126,9 +131,9 @@ python run_relax.py
 
 echo "--"
 ```
-Now you should have a new folder created containing a **_work_** (w0) which contains a **_task_** (t0). In this t0 folder, you can find a run.abi file containing the relaxation inputs as well as job.sh file which will be used to run the calculation.
+Now you should have a new folder created containing a **work** (```w0```) which contains a **task** (```t0```). In this ```w0/t0``` folder, you can find a _**run.abi**_ file containing the relaxation inputs as well as _**job.sh**_ file which will be used to run the calculation.
 
-Now we can go back to our main relax_WF directory and add a new submission script that will run the workflow. Here's an example for BlueBear:
+Now we can go back to our main ```relax_WF``` directory and add a new submission script that will run the workflow. Here's an example for BlueBear:
 ```
 #!/bin/bash
 
