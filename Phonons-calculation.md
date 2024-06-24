@@ -1,6 +1,9 @@
 In this section, we will look at how to create and run a DFPT phonon calculation using an abipy workflow. For more infos about phonon calculations with Abinit, please see https://docs.abinit.org/tutorial/rf1/ and https://docs.abinit.org/tutorial/rf2/ .
 
-For this workflow, **you'll need a relaxed structure** (from the relaxation workflow for example), **the corresponding pseudos** (see the relaxation workflow section for more informations about the pseudos needed). You'll also need to **choose a q-point grid**. It is always better to perform a convergence study but DFPT phonons calculation can be quite demanding in terms of computational resources. Usually, a minimum density of approximately 1500 points per reciprocal atoms is considered enough to obtain converged phonons (https://www.nature.com/articles/sdata201865). In order to determine the q-point grid needed for your calculation, you can use this script:
+For this workflow, **you'll need a relaxed structure** (from the relaxation workflow for example), **the corresponding pseudos** (see the relaxation workflow section for more informations about the pseudos needed). 
+### Determination of the q-points grid
+
+You'll also need to **choose a q-point grid**. It is always better to perform a convergence study but DFPT phonons calculation can be quite demanding in terms of computational resources. Usually, a minimum density of approximately 1500 points per reciprocal atoms is considered enough to obtain converged phonons (https://www.nature.com/articles/sdata201865). In order to determine the q-point grid needed for your calculation, you can use this script:
 
 ```
 from abipy.abilab import abiopen
@@ -11,11 +14,12 @@ scf_ksampling = aobj.KSampling.automatic_density(structure, kppa=1500, chksymbre
 print(scf_ksampling)
 ```
 ***
+### Workflow creation
 First of all, we're going to create a directory where we can carry out our phonons calculation.
 ```
 mkdir phonons_WF
 ```
-In this directory, you will add a file that will be used to create the workflow. We'll call it run_phonons.py in this tutorial. Here is an example based on https://abinit.github.io/abipy/flow_gallery/run_phonons.html:
+In this directory, you will add a file that will be used to create the workflow. We'll call it _**run_phonons.py**_ in this tutorial. Here is an example based on https://abinit.github.io/abipy/flow_gallery/run_phonons.html:
 ```
 import sys
 import os
@@ -76,7 +80,7 @@ if __name__ == "__main__":
 ```
 Don't forget to enter the correct path for your pseudopotentials and your cif but also the good k-point grid and ecut! **Tips**: You can directly used the _**run.abo**_ from your relaxation as the structure input!
 
-Another important tag to adapt is [nband](https://docs.abinit.org/variables/basic/#nband). In the case of phonon calculations, a nband value equal to the number of occupied bands seems to help the convergence. In order to determine the number of occupied bands, you can check the _**run.abo**_ from your relaxation: ```nband``` is the total number of bands used in the calculation (occupied and empty) and ```occ``` shows the number of electrons per bands and therefore the number of occupied bands. 
+Another important tag to adapt is [nband](https://docs.abinit.org/variables/basic/#nband). In the case of phonon calculations, a nband value equal to the number of occupied bands seems to help the convergence. In order to determine the number of occupied bands, you can check the _**run.abo**_ from your relaxation: the **nband tag** corresponds to the total number of bands used in the calculation (occupied and empty) and the **occ tag** shows the number of electrons per bands and therefore the number of occupied bands. 
 
 Most of the tags have been discussed in the section on relaxation but it is highly recommended to check out the utility of the other tags on the [Abinit website](https://docs.abinit.org/variables/#A)!
 ***
@@ -111,7 +115,7 @@ python run_phonons.py
 
 echo "--"
 ```
-Now you should have a new folder created containing 2 "works" (w0 et w1). The first work w0 contains a ground-state task (w0/t0) that produces the wavefunction (WFK) file used in DFPT. Then in w1, we have multiple tasks that are generated automatically in order to compute the dynamical matrix on a [kx, ky, kz] mesh. Symmetries are taken into account: only q-points in the irredutible Brillouin zone (IBZ) are generated and for each q-point only the independent atomic perturbations are computed. Of course, the larger your q-points grid, the more perturbations you will have to calculate (and the more tasks you will have in your w1 directory).
+Now you should have a new folder created containing 2 "works" (```w0``` et ```w1```). The first work ```w0``` contains a ground-state task (```w0/t0```) that produces the wavefunction (WFK) file used in DFPT. Then in ```w1```, we have multiple tasks that are generated automatically in order to compute the dynamical matrix on a [kx, ky, kz] mesh. Symmetries are taken into account: only q-points in the irredutible Brillouin zone (IBZ) are generated and for each q-point only the independent atomic perturbations are computed. Of course, the larger your q-points grid, the more perturbations you will have to calculate (and the more tasks you will have in your ```w1``` directory).
 
 Now we can go back to our main phonons_WF directory and add a new submission script that will run the workflow. Here's an example for BlueBear:
 ```
@@ -148,7 +152,7 @@ Completed on: Sat May  4 07:59:01 2024
 Elapsed time: 17:18:00.267430
 Flow completed successfully
 ```
-If this is the case, you should have 2 important files in the directory ```flow_phonons/w1/outdata```: the _**out_DDB**_ and _**out_DVDB**_ files. The out_DDB will allow us to plot the band structure, while out_DVDB will be used mainly for transport calculations in our case. 
+If this is the case, you should have 2 important files in the directory ```flow_phonons/w1/outdata```: the _**out_DDB**_ and _**out_DVDB**_ files. The _**out_DDB**_ will allow us to plot the band structure, while the `**out_DVDB**` will be used mainly for transport calculations in our case. 
 
 In order to plot the phonon band structure, you can use the following script (for Bluebear, you will probably need to run this on an interactive node, see https://docs.bear.bham.ac.uk/bluebear/interactive/)
 
