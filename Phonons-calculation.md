@@ -141,18 +141,18 @@ abirun.py flow_phonons scheduler > sched.stdout
 
 echo "--"
 ```
-All you have to do is submit the job and your phonons workflow is launched! You can track the progress of your calculations using the ```sched.stdout``` file.
+All you have to do is submit the job and your phonons workflow is launched! You can track the progress of your calculations using the _**sched.stdout**_ file.
 ***
 ### Analysis of the outputs
 
-If all the calculations went well, you should normally have a similar message in the ```sched.stdout``` file in the directory _**phonons_WF**_:
+If all the calculations went well, you should normally have a similar message in the _**sched.stdout**_ file in the directory `phonons_WF`:
 ```
 Submitted on: Fri May  3 14:41:00 2024
 Completed on: Sat May  4 07:59:01 2024
 Elapsed time: 17:18:00.267430
 Flow completed successfully
 ```
-If this is the case, you should have 2 important files in the directory ```flow_phonons/w1/outdata```: the _**out_DDB**_ and _**out_DVDB**_ files. The _**out_DDB**_ will allow us to plot the band structure, while the `**out_DVDB**` will be used mainly for transport calculations in our case. 
+If this is the case, you should have 2 important files in the directory ```flow_phonons/w1/outdata```: the _**out_DDB**_ and _**out_DVDB**_ files. The _**out_DDB**_ will allow us to plot the band structure, while the _**out_DVDB**_ will be used mainly for transport calculations in our case. 
 
 In order to plot the phonon band structure, you can use the following script (for Bluebear, you will probably need to run this on an interactive node, see https://docs.bear.bham.ac.uk/bluebear/interactive/)
 
