@@ -41,7 +41,7 @@ def build_flow(options):
     scf_input = abilab.AbinitInput(structure, pseudos)
     scf_input.set_vars(
         ecut=45,
-        nband=30,    # trop de bandes, difficile à converger
+        nband=30,    # too much bands = hard to converge
         nbdbuf=0,
         tolvrs=1e-12,
         prtwf=1,
