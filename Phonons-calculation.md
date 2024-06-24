@@ -157,22 +157,23 @@ If this is the case, you should have 2 important files in the directory ```flow_
 In order to plot the phonon band structure, you can use the following script (for Bluebear, you will probably need to run this on an interactive node, see https://docs.bear.bham.ac.uk/bluebear/interactive/)
 
 ```
-from abipy import abilab                                                                                         
-import abipy.data as abidata                                                                                     
-import os      
-                                                                                                                                                                                                                   
-ddb_filepath = "flow_phonons/w1/outdata/out_DDB"                                                              
-ddb = abilab.abiopen(ddb_filepath)             
-                                                                                               
-# Call anaddb to compute phonon bands and DOS. Return PHBST and PHDOS netcdf files.
-phbstnc, phdosnc = ddb.anaget_phbst_and_phdos_files(
-    ndivsm=20, nqsmall=20, lo_to_splitting=True, asr=2, chneut=1, dipdip=1, dos_method="tetra")
+from abipy import abilab
+import abipy.data as abidata
+import os
 
-# Extract phbands and phdos from the netcdf object.
+ddb_filepath = "flow_phonons/w1/outdata/out_DDB"
+ddb = abilab.abiopen(ddb_filepath)
+
+phbstnc, phdosnc = ddb.anaget_phbst_and_phdos_files(
+    ndivsm=20, nqsmall=20, lo_to_splitting=True)
+
 phbands = phbstnc.phbands
 phdos = phdosnc.phdos
+
+phbands.plot(units="meV",savefig="phonons.pdf")
 ```
 
+![image](https://github.com/romani-95/romani-95/assets/84527701/870160dc-5133-407f-a2fd-7db9da0c6b84)
 
 For more information on the DDB file and what you can do with it, please see https://abinit.github.io/abipy_book/ddb.html.
 
