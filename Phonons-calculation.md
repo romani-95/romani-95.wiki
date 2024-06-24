@@ -19,7 +19,7 @@ First of all, we're going to create a directory where we can carry out our phono
 ```
 mkdir phonons_WF
 ```
-In this directory, you will add a file that will be used to create the workflow. We'll call it _**run_phonons.py**_ in this tutorial. Here is an example based on https://abinit.github.io/abipy/flow_gallery/run_phonons.html:
+In this directory, you need a file that will be used to create the workflow. We'll call it _**run_phonons.py**_ in this tutorial. Here is an example based on https://abinit.github.io/abipy/flow_gallery/run_phonons.html:
 ```
 import sys
 import os
