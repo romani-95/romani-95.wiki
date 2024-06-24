@@ -78,7 +78,7 @@ Don't forget to enter the correct path for your pseudopotentials and your cif bu
 
 Another important tag to adapt is [nband](https://docs.abinit.org/variables/basic/#nband). In the case of phonon calculations, a nband value equal to the number of occupied bands seems to help the convergence. In order to determine the number of occupied bands, you can check the _**run.abo**_ from your relaxation: ```nband``` is the total number of bands used in the calculation (occupied and empty) and ```occ``` shows the number of electrons per bands and therefore the number of occupied bands. 
 
-Most of the tags have been discussed in the section on relaxation but it is highly recommended to check out the utility of the other tags on the Abinit website!
+Most of the tags have been discussed in the section on relaxation but it is highly recommended to check out the utility of the other tags on the [Abinit website](https://docs.abinit.org/variables/#A)!
 ***
 In the same way as for the relaxation, you can then create your workflow using:
 ```
