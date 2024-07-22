@@ -126,10 +126,6 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-The main steps of the workflow are summarized in the following figure: 
-
-![image](https://github.com/user-attachments/assets/f699923a-464f-4c13-86ae-012c916f6859)
-
 **If we analyse the _**run_mobility.py**_ step by step :**
  
 **(1)** First, we use the phonons calculation outputs (the DDB and DVDB files) as inputs for the mobility workflows. Therefore, you need to specify the correct path to these 2 files.
@@ -194,3 +190,101 @@ eph_input.set_vars(nspinor=1,occopt=3,
  - [nspinor](https://docs.abinit.org/variables/gstate/#nspinor) is for spin-orbit coupling (you need nspinor=2 to activate SOC but this also need specific pseudos, etc ... see previous tutorials) 
  - [eph_doping](https://docs.abinit.org/variables/eph/#eph_doping) gives the doping charge in units of |e_charge| / cm^3 (in our case it is only needed for numerical stability!; you don't compute impurities in our case so no need to increase it !!!). This value seems optimized for our calculations, you just need to adapt it if you compute **hole mobility** (negative for n-doping, positive for p-doping but keep this value)
  - [mbpt_sciss](https://docs.abinit.org/variables/gw/#mbpt_sciss) allows us to put a energy scissor and increase the bandgap. This is also for numerical stability as small bandgap materials can tend to be very difficult to compute without it. Adding a bandgap makes no difference to the accuracy of the calculations, only the curvature of the bands is important in our case
+
+***
+In the same way as for the relaxation and phonons, you can then create your workflow using:
+```
+python run_mobility.py
+```
+Some clusters allow you to do this directly, but sometimes you need to be on an interactive node. Alternatively, you can use a submission script, here's an example for BlueBear:
+```
+#!/bin/bash
+
+#SBATCH --job-name=flow_create
+#SBATCH --ntasks=1
+#SBATCH --mem-per-cpu=3950
+#SBATCH --time=0-00:10:00
+#SBATCH --qos=bbshort
+
+# Load Modules
+module --force purge
+module load bear-apps/2022a
+module load ABINIT/9.10.5-intel-2022a
+
+# OpenMp Environment
+export OMP_NUM_THREADS=1
+# Commands before execution
+ulimit -s unlimited
+
+source ~/.bashrc
+conda activate abienv
+
+python run_phonons.py
+
+echo "--"
+```
+
+The main steps of the workflow are summarized in the following figure: 
+
+![image](https://github.com/user-attachments/assets/4cae3fa4-4852-4aa5-a355-49d68241e6c3)
+
+Now you should have a new folder created containing multiple "works". The first work ```w0``` contains two ground-state tasks (in orange): one directly for the calculation of all the wavefunctions needed in our mobility calculations (```wX/t1``` in purple) and another one that will determine which k-points have electronic states within the energy window chosen by the [sigma_kerange](https://docs.abinit.org/variables/eph/#sigma_kerange) tag  (```wX/t0``` in green) following a SKW interpolation. The list of relevant k-points is then used in the wavefunction NSCF calculation (```wX/t1``` in purple) as well. All the ingredients required to compute mobilities are then readily available and can be used in to compute to the lifetime and then the carrier mobility (```wX/t2``` in yellow). This procedure is done for the different (X) grids specified in the input file. 
+
+Now we can go back to our main mobility_WF directory and add a new submission script that will run the workflow. Here's an example for BlueBear:
+```
+#!/bin/bash
+
+#SBATCH --ntasks=1
+#SBATCH --time=2-0:0:0
+#SBATCH --account=scanlodo-wide-gap-oxides
+#SBATCH --qos=bbdefault
+##SBATCH --mail-type=ALL
+#SBATCH --mem-per-cpu=4096
+#SBATCH --nodes=1
+
+# Load Modules
+module --force purge
+module load bear-apps/2022a
+module load ABINIT/9.10.5-intel-2022a
+
+source ~/.bashrc
+conda activate abienv
+
+abirun.py flow_mobility scheduler > sched.stdout
+
+echo "--"
+```
+
+All you have to do is submit the job and your mobility workflow is launched! You can track the progress of your calculations using the _**sched.stdout**_ file.
+
+### Analysis of the outputs
+
+If all the calculations went well, you should normally have a similar message in the _**sched.stdout**_ file in the directory `mobility_WF`:
+```
+Submitted on: Fri May  3 14:41:00 2024
+Completed on: Sat May  4 07:59:01 2024
+Elapsed time: 17:18:00.267430
+Flow completed successfully
+```
+
+If this is the case, you can directly go to one of your mobility calculation directory (```wX/t2```) and check for the mobility at the end of the _**run.log**_ file. You should see something like that: 
+![image](https://github.com/user-attachments/assets/3c94ad2e-ad93-4337-af1d-fdd4e22ddf33)
+
+IBTE corresponds to the iterative solution of the Boltzmann Transport Equation ("the exact result of the BTE") but you also have access to two approximations (SERTA) and (MRTA) of the BTE in the same _**run.log**_ file: 
+
+![image](https://github.com/user-attachments/assets/5c90b130-9ba1-49ff-a6f9-b44e92110f28)
+
+Mobility is usually considered to be converged when 3 successive points are within 5%. 
+
+***
+### Common issues
+
+**(1)** "My mobility calculation is not finished": Don't worry, you can just relaunch it! To do this, go to the relevant folder (```wX/t2```) and resubmit the _**job.sh**_ file. The calculation will start again at the last k-point compute.
+ 
+**(2)** The classic "BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES"
+![image](https://github.com/user-attachments/assets/616b8db4-be0c-40ff-9998-c2fe0e31a44b)
+
+This is a common problem due to a lack of memory. Electron-phonon calculations are quite memory-intensive. You can simply adjust the memory in the _**job.sh**_ and resubmit! The calculation will start again at the last k-point compute.
+
+**(3)** If you have any other issues, please contact Romain directly :D 
+
