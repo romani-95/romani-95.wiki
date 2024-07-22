@@ -50,7 +50,7 @@ def build_flow(options):
 
     # Initialize the structure and pseudos
     structure = abilab.Structure.from_file(ddb_filepath)
-    pseudos = ["/rds/homes/c/claesr/pseudos/GUIDO_phonons/Ca.psp8","/rds/homes/c/claesr/pseudos/GUIDO_phonons/Sb.psp8","/rds/homes/c/claesr/pseudos/GUIDO_phonons/O.psp8"]
+    pseudos = ["pseudo1.psp8","pseudo2.psp8"]
 
     # Initialize the first work and add the ground-state task
     work_gs = flowtk.Work()
@@ -130,13 +130,18 @@ The main steps of the workflow are summarized in the following figure:
 
 ![image](https://github.com/user-attachments/assets/f699923a-464f-4c13-86ae-012c916f6859)
 
-**If we analyse the workflow step by step :**
+**If we analyse the _**run_mobility.py**_ step by step :**
  
 **(1)** First, we use the phonons calculation outputs (the DDB and DVDB files) as inputs for the mobility workflows. Therefore, you need to specify the correct path to these 2 files.
 This is done in the _**run_mobility.py**_ with: 
 ```
 ddb_filepath = "../phonons/flow_phonons/w1/outdata/out_DDB"
 dvdb_filepath = "../phonons/flow_phonons/w1/outdata/out_DVDB"
+```
+
+As for the other workflows, you also need to specify the pseudopotential:
+```
+pseudos = ["pseudo1.psp8","pseudo2.psp8"]
 ```
 
 **(2)** We can specify the tmesh (Please note that e-ph calculations are not made for very low temperature regimes and that making calculations at higher temperatures requires also certain adaptations!). The first entry gives the initial temperature in Kelvin, the second entry the linear step in Kelvin, the third entry is the number of points in the mesh. For a single calculation at 300K, you can use:
@@ -154,7 +159,7 @@ but this expression contains a derivative of the Fermi occupation function with 
 ![image](https://github.com/user-attachments/assets/62551cbf-c0a9-426e-84d8-033677ac32ed)
 (from Guillaume Brunin, see https://journals.aps.org/prb/pdf/10.1103/PhysRevB.102.094308 for more details)
 
-The [sigma_kerange](https://docs.abinit.org/variables/eph/#sigma_kerange) and [sigma_erange](https://docs.abinit.org/variables/eph/#sigma_erange) represent the range of energies for which we are going to calculate the k-points for the wavefunction and the electron-phonon mobility, respectively (the "red lines" in the previous figure). From experience, a sigma_kerange of 0.5eV and a sigma_kerange of 0.25eV are more than sufficient to achieve an accurate mobility. Of course you can reduce them even further to speed up your calculations, but this requires a convergence study. 
+The [sigma_kerange](https://docs.abinit.org/variables/eph/#sigma_kerange) and [sigma_erange](https://docs.abinit.org/variables/eph/#sigma_erange) represent the range of energies for which we are going to calculate the k-points for the wavefunction (WFK) and the electron-phonon mobility, respectively (the "red lines" in the previous figure). From experience, a sigma_kerange of 0.5eV and a sigma_kerange of 0.25eV are more than sufficient to achieve an accurate mobility. Of course you can reduce them even further to speed up your calculations, but this requires a convergence study. 
 
 In the case of **electron mobility** use:
 ```
@@ -169,4 +174,23 @@ sigma_kerange = [0.5 * abu.eV_Ha, 0] # 0.5 eV range for the WFK of holes
 sigma_erange = [0.25 * abu.eV_Ha, 0] # 0.25 eV range for the EPH computation for holes
 ```
 
+**(4)** The variable "dense_meshes" allow you to specify the grids of k-points that will be used to compute the wavefunctions and mobilities based on the grid used in your phonons calculation. Usually, the following choice of grids seems to be a good way of achieving convergence, but it depends a lot on the system.
+```
+dense_meshes = [[6*kx,6*ky,6*kz],
+                [8*kx,8*ky,8*kz],
+                [10*kx,10*ky,10*kz],
+                [12*kx,12*ky,12*kz],
+                [14*kx,14*ky,14*kz]]
+```
 
+**(5)** Finally, some important parameters are specified at the end of the file for calculating mobility: 
+```
+eph_input.set_vars(nspinor=1,occopt=3,
+           tsmear=0.00001,
+           eph_doping=-1e15,
+           mbpt_sciss=3*abu.eV_Ha)
+```
+
+ - [nspinor](https://docs.abinit.org/variables/gstate/#nspinor) is for spin-orbit coupling (you need nspinor=2 to activate SOC but this also need specific pseudos, etc ... see previous tutorials) 
+ - [eph_doping](https://docs.abinit.org/variables/eph/#eph_doping) gives the doping charge in units of |e_charge| / cm^3 (in our case it is only needed for numerical stability!; you don't compute impurities in our case so no need to increase it !!!). This value seems optimized for our calculations, you just need to adapt it if you compute **hole mobility** (negative for n-doping, positive for p-doping but keep this value)
+ - [mbpt_sciss](https://docs.abinit.org/variables/gw/#mbpt_sciss) allows us to put a energy scissor and increase the bandgap. This is also for numerical stability as small bandgap materials can tend to be very difficult to compute without it. Adding a bandgap makes no difference to the accuracy of the calculations, only the curvature of the bands is important in our case
